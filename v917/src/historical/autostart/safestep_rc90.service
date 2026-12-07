@@ -1,0 +1,26 @@
+# SafeStep v9.0 RC automatic start (systemd USER service). PREPARED 2026-11-15, NOT INSTALLED, NOT ENABLED.
+# Starts the rc_v90 supervisor at graphical login; systemd restarts the supervisor if it dies. NOT VALIDATED.
+# Install/enable/remove: ./install_rc90.sh [--enable], ./uninstall_rc90.sh  (rollback to v7.5: ~/safestep/autostart/)
+[Unit]
+Description=SafeStep v9.0 RC (supervisor) - NOT VALIDATED, do not rely on it for walking
+After=graphical-session.target pulseaudio.service
+PartOf=graphical-session.target
+Conflicts=safestep.service
+
+[Service]
+Type=simple
+EnvironmentFile=-%h/.config/safestep/autostart_rc90.env
+Environment=DISPLAY=:1
+Environment=XAUTHORITY=/run/user/%U/gdm/Xauthority
+ExecStartPre=-%h/safestep/proto_v75/stop.sh --quiet
+ExecStartPre=-/usr/bin/pkill -TERM -f safestep/[d]ev_v.*/supervisor.py
+ExecStartPre=-/usr/bin/pkill -TERM -f safestep/[d]etect_demo.py
+ExecStart=/usr/bin/python3 -u %h/safestep/rc_v90/supervisor.py --depth $SAFESTEP_ARGS
+ExecStop=%h/safestep/rc_v90/stop.sh --quiet
+KillSignal=SIGTERM
+TimeoutStopSec=40
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

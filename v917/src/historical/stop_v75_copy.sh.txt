@@ -1,0 +1,20 @@
+#!/bin/bash
+# SafeStep v7.5 PROTOTYPE: stop the supervisor and everything it started (TERM, then KILL after a grace time).
+# usage: stop.sh [--quiet]
+Q=0; [ "${1:-}" = "--quiet" ] && Q=1
+say() { [ "$Q" = 1 ] || echo "$@"; }
+pid=$(pgrep -f 'proto_v75/[s]upervisor.py')
+if [ -n "$pid" ]; then
+  kill -TERM $pid
+  for i in $(seq 1 30); do sleep 0.5; pgrep -f 'proto_v75/[s]upervisor.py' >/dev/null || break; done
+fi
+# anything left over (e.g. the supervisor was killed with -9)
+for pat in 'proto_v75/[d]etect_demo.py' 'proto_v75/buddy/[b]uddy.py' 'proto_v75/esp32/[s]ensor_feed.py' \
+           'proto_v75/[s]upervisor.py' '[l]lama-server'; do
+  pids=$(pgrep -f "$pat"); [ -z "$pids" ] && continue
+  kill -TERM $pids 2>/dev/null; sleep 2
+  pids=$(pgrep -f "$pat"); [ -n "$pids" ] && kill -KILL $pids 2>/dev/null
+done
+pkill -f 'pacat .*safestep-keepalive' 2>/dev/null
+left=$(pgrep -fc 'proto_v75/(detect_demo|buddy/buddy|esp32/sensor_feed|supervisor)')
+say "SafeStep v7.5 stopped (left running: $left)"

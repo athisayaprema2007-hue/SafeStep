@@ -1,0 +1,24 @@
+#!/bin/bash
+# SafeStep v7.5 PROTOTYPE: start everything under the supervisor (one instance; restarts what fails).
+# usage: start.sh [--start-muted] [--no-buddy] [--chat] [--no-sensors]
+#   Voice is ON unless --start-muted. Mute/unmute: kill -USR1 $(pgrep -f proto_v75/detect_demo.py)
+# Stops any other SafeStep version first (live v7.2, dev v7.4); their files are not touched.
+set -u
+P=~/safestep/proto_v75
+export DISPLAY=:1 XAUTHORITY=/run/user/$(id -u)/gdm/Xauthority XDG_RUNTIME_DIR=/run/user/$(id -u)
+"$P/stop.sh" --quiet
+~/safestep/dev_v74/safestep_stop.sh --all --quiet 2>/dev/null
+pkill -TERM -f '[s]ensor_feed.py' 2>/dev/null
+pkill -TERM -f 'safestep/[d]etect_demo.py' 2>/dev/null
+sleep 1
+mkdir -p /tmp/safestep
+L=~/safestep/logs/v75_$(date +%Y%m%d-%H%M%S)
+mkdir -p "$L"
+setsid nohup python3 -u "$P/supervisor.py" --log-dir "$L" "$@" > "$L/supervisor.log" 2>&1 < /dev/null &
+echo "supervisor: started (pid $!); logs in $L"
+for i in $(seq 1 40); do
+  sleep 1
+  grep -q "STARTUP" "$L/demo.log" 2>/dev/null && break
+done
+grep -E "STARTUP|VERSION" "$L/demo.log" 2>/dev/null | tail -10
+echo "processes: $(pgrep -fc 'proto_v75/(detect_demo|buddy/buddy|esp32/sensor_feed|supervisor)')"

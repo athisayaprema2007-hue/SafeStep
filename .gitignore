@@ -1,0 +1,37 @@
+# generated
+__pycache__/
+*.pyc
+# archives and binaries
+*.tgz
+*.zip
+*.tar
+*.whl
+*.uf2
+*.engine
+*.onnx
+*.gguf
+*.bak
+*.bak_*
+# device logs, recordings, pictures, audio
+*.log
+*.jsonl
+*.jpg
+*.jpeg
+*.png
+*.wav
+logs/
+recordings/
+snapshots/
+utterances/
+# secrets
+.env
+.env.*
+*credential*
+*secret*
+*.pem
+*.key
+id_rsa*
+# snapshots of earlier states (history is in git from now on)
+v917/src_before_run*/
+v917/src/tof/build/
+*.env

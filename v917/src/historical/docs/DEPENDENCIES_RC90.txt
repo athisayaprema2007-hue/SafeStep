@@ -1,0 +1,26 @@
+# SafeStep v9.0 RC dependency / model record, 2026-11-15 04:42:46
+## system
+# R36 (release), REVISION: 4.4, GCID: 41062509, BOARD: generic, EABI: aarch64, DATE: Mon Jun 16 16:07:13 UTC 2025
+5.15.148-tegra
+Python 3.10.12
+## python packages
+numpy 1.21.5
+opencv 4.8.0
+tensorrt 10.3.0
+## models and engines (sha256)
+e7eaf655bdad10705ea8a249c5231f6244c7c1436eee48e70f6066602f8238de  models/segformer_b0_ade_512x288_fp16.engine
+91ea55e13c9706e8bd35a4a6166937bd1a7c69d578ca12e8fa6fc680019c69bb  models/segformer_b0_ade_floor3_512x288_fp16.engine
+d02a7ea70140e0c4e24760ce6fd30d3b9e34d066033a433d98ee26ebb60e3837  models/segformer_b0_ade_floor_512x288_fp16.engine
+7aa6e9e6a4124106c91fb4fbb369d9653f6e2defc79d512a1a1f983bedf6d867  models/yolo11n_fp16.engine
+8aabeb5d4124854771b41bc649736061856a5135b6df3ee3978bcd0d0fc2ba50  models/depth/da2_metric_indoor_s_518x294_fp16.engine
+## buddy voices / models (names)
+rc_v90/buddy/models:
+qwen2.5-0.5b-instruct-q4_k_m.gguf
+qwen2.5-1.5b-instruct-q4_k_m.gguf
+vosk-model-small-en-in-0.4
+vosk-model-small-en-us-0.15
+
+rc_v90/buddy/voices:
+en_US-lessac-medium.onnx
+en_US-lessac-medium.onnx.json
+## RC code: see SHA256SUMS_rc90.txt
